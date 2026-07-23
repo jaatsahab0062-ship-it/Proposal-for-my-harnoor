@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Harnoor ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4b91,#ff8fab);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.page{
+display:none;
+height:100vh;
+padding:30px;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+animation:fade .8s;
+}
+
+.active{
+display:flex;
+}
+
+.card{
+background:rgba(255,255,255,.15);
+padding:30px;
+border-radius:20px;
+max-width:700px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+button{
+margin-top:20px;
+padding:14px 30px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+background:white;
+color:#ff2d75;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+input{
+padding:12px;
+width:250px;
+border:none;
+border-radius:25px;
+text-align:center;
+font-size:18px;
+}
+
+img{
+width:220px;
+height:220px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid white;
+margin-bottom:20px;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+p{
+line-height:1.8;
+font-size:18px;
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:fall 8s linear infinite;
+top:-50px;
+opacity:.8;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.9);}
+to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<div class="card">
+<h1>❤️ Welcome Harnoor ❤️</h1>
+
+<p>This little website was made only for you.</p>
+<br>
+
+<input type="password" id="password" placeholder="23/07/26">
+
+<br>
+
+<button onclick="login()">Open My Heart ❤️</button>
+
+<p style="margin-top:20px;">Hint: Use our secret password ❤️</p>
+
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<div class="card">
+
+<h1>Our Story ❤️</h1>
+
+<p>
+
+"Every love story is beautiful,<br>
+but ours is my favorite."
+
+<br><br>
+
+"You are the smile I never want to lose."
+
+<br><br>
+
+"Home isn't a place anymore.<br>
+It's wherever you are."
+
+<br><br>
+
+"You make ordinary moments feel magical."
+
+</p>
+
+<button onclick="next(3)">Next ❤️</button>
+
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div class="card">
+
+<h1>My Promise ❤️</h1>
+
+<p>
+
+Harnoor,
+
+<br><br>
+
+I know loyalty means everything to you.
+
+So today...
+
+I don't promise perfection.
+
+I promise honesty.
+
+I promise respect.
+
+I promise to stay loyal.
+
+I promise to stand beside you during happiness and difficulties.
+
+I promise to choose you every single day.
+
+My love for you is not temporary.
+
+It is forever.
+
+❤️
+
+</p>
+
+<button onclick="next(4)">Final Surprise ❤️</button>
+
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div class="card">
+
+<img src="harnoor.jpg">
+
+<h1>My Dearest Harnoor ❤️</h1>
+
+<p>
+
+From the moment you entered my life,
+
+everything became brighter.
+
+You are my happiness,
+
+my peace,
+
+my favorite person.
+
+Thank you for being exactly who you are.
+
+I want to laugh with you,
+
+grow with you,
+
+support you,
+
+and love you with complete honesty and loyalty.
+
+I don't know what tomorrow brings,
+
+but I know I want you beside me.
+
+❤️
+
+Will You Be Mine Forever?
+
+</p>
+
+<button onclick="yes()">YES ❤️</button>
+
+</div>
+</div>
+
+<script>
+
+function login(){
+
+let pass=document.getElementById("password").value;
+
+if(pass=="harnoor123"){
+
+document.getElementById("music").play().catch(()=>{});
+
+next(2);
+
+}
+else{
+
+alert("Wrong Password ❤️");
+
+}
+
+}
+
+function next(page){
+
+document.querySelectorAll(".page").forEach(function(p){
+p.classList.remove("active");
+});
+
+document.getElementById("page"+page).classList.add("active");
+
+}
+
+function yes(){
+
+alert("❤️ Thank You For Being The Best Part Of My Life ❤️\n\nI Love You Forever, Harnoor ❤️");
+
+confetti();
+
+}
+
+function confetti(){
+
+for(let i=0;i<80;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=Math.random()>0.5?"❤️":"💖";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(15+Math.random()*30)+"px";
+
+h.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),8000);
+
+}
+
+}
+
+setInterval(function(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),9000);
+
+},400);
+
+</script>
+
+</body>
+</html>
